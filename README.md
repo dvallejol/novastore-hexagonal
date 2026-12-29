@@ -6,10 +6,14 @@
 ![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=flat&logo=vite&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat&logo=mysql&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-Hexagonal%20(Ports%20%26%20Adapters)-blueviolet)
+![Tests](https://img.shields.io/badge/Tests-Jest%20%2B%20Supertest%20(5%20Suites%20%7C%2014%20Tests)-success)
 
 **NovaStore Hexagonal** is a modern Full-Stack e-commerce web application built with **React + Vite**, **Node.js + Express**, and **MySQL**. The backend strictly implements the **Hexagonal Architecture (Ports & Adapters)** pattern to decouple core business rules from external frameworks, database engines, and simulated payment gateways.
 
 Developed as an academic engineering project for the **Web Development** course at **Corporación Unificada Nacional de Educación Superior (CUN)** — Group `54497`.
+
+* **Scrum Kanban Board:** `NovaStore Hexagonal — Tablero Scrum` (GitHub Projects)
+* **Technical Demo Video:** [Watch on YouTube](http://www.youtube.com/watch?v=SjFLY0nlWN8)
 
 ---
 
@@ -22,7 +26,8 @@ Developed as an academic engineering project for the **Web Development** course 
 - [Getting Started & Installation](#-getting-started--installation)
 - [Environment Variables](#-environment-variables)
 - [API REST Endpoints](#-api-rest-endpoints)
-- [Quality Assurance (QA) with Postman](#-quality-assurance-qa-with-postman)
+- [Quality Assurance (QA) — Jest, Supertest & Postman](#-quality-assurance-qa--jest-supertest--postman)
+- [Deployment](#-deployment)
 - [Authors & Roles](#-authors--roles)
 
 ---
@@ -70,19 +75,15 @@ Developed as an academic engineering project for the **Web Development** course 
                         |  usuarios | productos | pedidos   |
                         |         | detalle_pedidos         |
                         +-----------------------------------+
-```
-
----
-
-## 📁 Project Structure
-
-```text
+📁 Project Structure
+Plaintext
 novastore-hexagonal/
 ├── backend/                          # Node.js + Express REST API
 │   ├── src/
 │   │   ├── domain/                   # Core business entities & domain rules
 │   │   ├── application/              # Use cases & repository port interfaces
 │   │   └── infrastructure/           # HTTP controllers, middlewares & MySQL adapters
+│   ├── tests/                        # Automated test suites (Jest + Supertest)
 │   ├── .env.example                  # Backend environment template
 │   ├── package.json
 │   └── server.js                     # Application entry point (Port 8080)
@@ -101,62 +102,51 @@ novastore-hexagonal/
     │   └── App.jsx
     ├── .env.example                  # Frontend environment template
     └── package.json
-```
+🛠️ Tech Stack
+Layer	Technologies & Libraries
+Frontend	React 18, Vite, React Router DOM, React Context API, recharts (BI Charts), CSS3
+Backend	Node.js, Express, jsonwebtoken (JWT), bcryptjs, cors, dotenv
+Database	MySQL 8.0, mysql2 (Promise pool & prepared statements)
+QA & Testing	Jest, Supertest (5 suites / 14 automated tests), Postman (10 functional scenarios)
+DevOps & Deployment	Git, GitHub (main, feature/frontend-ui, feature/backend-hexagonal), GitHub Projects, Hostinger
+🚀 Getting Started & Installation
+Prerequisites
+Node.js (v18.x or higher) & npm
 
----
+MySQL Server (v8.0 or XAMPP/MySQL Workbench)
 
-## 🛠️ Tech Stack
+Git
 
-| Layer | Technologies & Libraries |
-| :--- | :--- |
-| **Frontend** | React 18, Vite, React Router DOM, React Context API, `recharts` (BI Charts), CSS3 |
-| **Backend** | Node.js, Express, `jsonwebtoken` (JWT), `bcryptjs`, `cors`, `dotenv` |
-| **Database** | MySQL 8.0, `mysql2` (Promise pool & prepared statements) |
-| **QA & DevOps** | Postman (Automated test assertions), Git, GitHub |
-
----
-
-## 🚀 Getting Started & Installation
-
-### Prerequisites
-- **Node.js** (`v18.x` or higher) & `npm`
-- **MySQL Server** (`v8.0` or XAMPP/MySQL Workbench)
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/dvallejo/novastore-hexagonal.git
+1. Clone the Repository
+Bash
+git clone [https://github.com/dvallejol/novastore-hexagonal.git](https://github.com/dvallejol/novastore-hexagonal.git)
 cd novastore-hexagonal
-```
+2. Database Setup (MySQL)
+Open MySQL Workbench or phpMyAdmin.
 
-### 2. Database Setup (MySQL)
-1. Open **MySQL Workbench** or **phpMyAdmin**.
-2. Create a new database named `novastore_db` (or the name defined in your `.env`).
-3. Import and execute the SQL script located at `database/novastore.sql` to generate the `usuarios`, `productos`, `pedidos`, and `detalle_pedidos` tables along with initial seed records.
+Create a new database named novastore_db (or the name defined in your .env).
 
-### 3. Backend Setup
-```bash
+Import and execute the SQL script located at database/novastore.sql to generate the usuarios, productos, pedidos, and detalle_pedidos tables along with initial seed records.
+
+3. Backend Setup
+Bash
 cd backend
 npm install
 # Create a .env file based on the configuration below
 npm run dev
-```
-The API server will start at `http://localhost:8080`.
+The API server will start at http://localhost:8080.
 
-### 4. Frontend Setup
-```bash
+4. Frontend Setup
+Bash
 cd ../frontend
 npm install
 # Create a .env file with VITE_API_URL=http://localhost:8080/api
 npm run dev
-```
-The client application will be available at `http://localhost:5173`.
+The client application will be available at http://localhost:5173.
 
----
-
-## 🔐 Environment Variables
-
-### Backend (`backend/.env`)
-```env
+🔐 Environment Variables
+Backend (backend/.env)
+Fragmento de código
 PORT=8080
 DB_HOST=localhost
 DB_USER=root
@@ -164,46 +154,44 @@ DB_PASSWORD=your_mysql_password
 DB_NAME=novastore_db
 DB_PORT=3306
 JWT_SECRET=your_super_secret_jwt_key
-```
-
-### Frontend (`frontend/.env`)
-```env
+Frontend (frontend/.env)
+Fragmento de código
 VITE_API_URL=http://localhost:8080/api
-```
+📡 API REST Endpoints
+Method	Endpoint	Access	Description
+POST	/api/auth/register	Public	Register a new customer account
+POST	/api/auth/login	Public	Authenticate user and return signed JWT
+GET	/api/products	Public	Retrieve all active catalog products
+GET	/api/products/:id	Public	Get detailed information for a single product
+POST	/api/products	ADMIN	Create a new product in MySQL
+PUT	/api/products/:id	ADMIN	Update product price, details, or stock
+DELETE	/api/products/:id	ADMIN	Remove a product from the catalog
+POST	/api/orders	Authenticated	Process checkout, apply NOVA10 + 19% VAT, and deduct stock
+GET	/api/orders	ADMIN	Retrieve order history and line items for BI analytics
+🧪 Quality Assurance (QA) — Jest, Supertest & Postman
+1. Automated Testing Environment (Jest + Supertest)
+The backend includes 5 automated test suites with 14 passing tests covering domain rules, authentication, product CRUD, and order processing against the Express application.
 
----
+Run the full automated suite from the backend/ directory:
 
-## 📡 API REST Endpoints
+Bash
+cd backend
+npm test -- --runInBand --testTimeout=15000
+2. Functional API Testing (Postman)
+The project includes a collection of 10 end-to-end functional scenarios in Postman validating status codes (200, 201, 400, 401, 403, 404), JSON response contracts, SQL transaction rollbacks on insufficient stock, and dynamic JWT token chaining:
 
-| Method | Endpoint | Access | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Public | Register a new customer account |
-| `POST` | `/api/auth/login` | Public | Authenticate user and return signed JWT |
-| `GET` | `/api/products` | Public | Retrieve all active catalog products |
-| `GET` | `/api/products/:id` | Public | Get detailed information for a single product |
-| `POST` | `/api/products` | `ADMIN` | Create a new product in MySQL |
-| `PUT` | `/api/products/:id` | `ADMIN` | Update product price, details, or stock |
-| `DELETE` | `/api/products/:id` | `ADMIN` | Remove a product from the catalog |
-| `POST` | `/api/orders` | Authenticated | Process checkout, apply `NOVA10` + 19% VAT, and deduct stock |
-| `GET` | `/api/orders` | `ADMIN` | Retrieve order history and line items for BI analytics |
-
----
-
-## 🧪 Quality Assurance (QA) with Postman
-
-The project includes an automated test suite in **Postman** validating status codes (`200`, `201`, `400`, `401`, `404`), JSON response contracts, SQL transaction rollbacks on insufficient stock, and dynamic JWT token chaining:
-
-```javascript
+JavaScript
 // Post-response script used in POST /api/auth/login
 const jsonData = pm.response.json();
 if (jsonData.token) {
     pm.environment.set("jwt_token", jsonData.token);
 }
-```
+🚢 Deployment
+Version Control & Branching: Managed on GitHub with main for stable releases, feature/frontend-ui (Johanna Camacho), and feature/backend-hexagonal (Diego Vallejo).
 
----
+Production Hosting: Application deployed on Hostinger with environment variables (PORT, DB_*, JWT_SECRET) configured securely outside version control.
 
-## 👥 Authors & Roles
+👥 Authors & Roles
+Diego Vallejo Llano (@dvallejol) — Backend Architecture (Hexagonal), MySQL Database Modeling, JWT Security, Automated Testing (Jest/Supertest) & DevOps
 
-- **Diego Vallejo Llano** — *Backend Architecture (Hexagonal), MySQL Database Modeling, JWT Security & DevOps*
-- **Johanna Andrea Camacho Téllez** — *Frontend SPA Development (React/Vite), State Management, BI Dashboard (`recharts`) & QA Testing*
+Johanna Andrea Camacho Téllez (@j6566910-tech) — Frontend SPA Development (React/Vite), State Management (AuthContext/CartContext), BI Dashboard (recharts) & QA Testing (Postman)

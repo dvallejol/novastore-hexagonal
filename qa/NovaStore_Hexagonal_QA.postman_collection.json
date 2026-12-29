@@ -1,24 +1,27 @@
 {
   "info": {
-    "name": "NovaStore Hexagonal - Suite QA ACA",
+    "name": "NovaStore Hexagonal - Suite QA ACA (Completa)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "base_url", "value": "http://localhost:3000/api" },
+    { "key": "base_url", "value": "http://localhost:8080/api" },
+    { "key": "jwt_token", "value": "" },
     { "key": "producto_id", "value": "" }
   ],
   "item": [
     {
-      "name": "1. Login Administrador (POST)",
+      "name": "1. Login Administrador (POST - 200 OK)",
       "event": [
         {
           "listen": "test",
           "script": {
             "exec": [
               "pm.test('Status HTTP es 200 OK', () => pm.response.to.have.status(200));",
-              "pm.test('Retorna rol ADMIN (rol_id: 1)', () => {",
-              "    const json = pm.response.json();",
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('jwt_token', json.token); }",
+              "pm.test('Retorna rol ADMIN (rol_id: 1) y Token JWT', () => {",
               "    pm.expect(json.usuario.rol_id).to.eql(1);",
+              "    pm.expect(json.token).to.be.a('string');",
               "});"
             ],
             "type": "text/javascript"
@@ -36,7 +39,33 @@
       }
     },
     {
-      "name": "2. Listar Catálogo Productos (GET)",
+      "name": "2. Login Contraseña Incorrecta - QA-03 (POST - 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP es 401 Unauthorized', () => pm.response.to.have.status(401));",
+              "pm.test('Retorna mensaje de error', () => {",
+              "    pm.expect(pm.response.json()).to.have.property('error');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@novastore.com\",\n  \"password\": \"clave_incorrecta_123\"\n}"
+        },
+        "url": "{{base_url}}/auth/login"
+      }
+    },
+    {
+      "name": "3. Listar Catálogo Productos (GET - 200 OK)",
       "event": [
         {
           "listen": "test",
@@ -57,7 +86,25 @@
       }
     },
     {
-      "name": "3. Crear Nuevo Producto (POST)",
+      "name": "4. Consultar Producto Inexistente (GET - 404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP es 404 Not Found', () => pm.response.to.have.status(404));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/productos/999"
+      }
+    },
+    {
+      "name": "5. Crear Nuevo Producto (POST - 201 Created)",
       "event": [
         {
           "listen": "test",
@@ -73,6 +120,10 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+        },
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
@@ -83,7 +134,7 @@
       }
     },
     {
-      "name": "4. Actualizar Producto Creado (PUT)",
+      "name": "6. Actualizar Producto Creado - QA-06 (PUT - 200 OK)",
       "event": [
         {
           "listen": "test",
@@ -99,6 +150,10 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+        },
         "method": "PUT",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
@@ -109,7 +164,7 @@
       }
     },
     {
-      "name": "5. Procesar Compra Transaccional (POST)",
+      "name": "7. Procesar Compra Transaccional - QA-08 (POST - 201)",
       "event": [
         {
           "listen": "test",
@@ -119,7 +174,7 @@
               "pm.test('Calcula IVA 19% y genera número de orden', () => {",
               "    const pedido = pm.response.json().pedido;",
               "    pm.expect(pedido.numero_orden).to.include('ORD-');",
-              "    pm.expect(pedido.iva).to.eql(pedido.subtotal * 0.19);",
+              "    pm.expect(Number(pedido.iva)).to.eql(Number(pedido.subtotal) * 0.19);",
               "});"
             ],
             "type": "text/javascript"
@@ -127,17 +182,51 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+        },
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"usuario_id\": 2,\n  \"nombre_cliente\": \"Cliente Prueba\",\n  \"email_cliente\": \"cliente@novastore.com\",\n  \"items\": [\n    { \"producto_id\": 4, \"cantidad\": 2, \"precio_unitario\": 95000 }\n  ]\n}"
+          "raw": "{\n  \"usuario_id\": 2,\n  \"nombre_cliente\": \"Cliente Prueba\",\n  \"email_cliente\": \"cliente@novastore.com\",\n  \"items\": [\n    { \"producto_id\": 4, \"cantidad\": 1, \"precio_unitario\": 95000 }\n  ]\n}"
         },
         "url": "{{base_url}}/pedidos"
       }
     },
     {
-      "name": "6. Eliminar Producto de Prueba (DELETE)",
+      "name": "8. Compra Stock Insuficiente - QA-09 (POST - 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP es 400 Bad Request', () => pm.response.to.have.status(400));",
+              "pm.test('Retorna mensaje de stock insuficiente', () => {",
+              "    pm.expect(pm.response.json().error.toLowerCase()).to.include('stock');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario_id\": 2,\n  \"nombre_cliente\": \"Cliente Prueba\",\n  \"email_cliente\": \"cliente@novastore.com\",\n  \"items\": [\n    { \"producto_id\": 4, \"cantidad\": 999, \"precio_unitario\": 95000 }\n  ]\n}"
+        },
+        "url": "{{base_url}}/pedidos"
+      }
+    },
+    {
+      "name": "9. Eliminar Producto de Prueba - QA-07 (DELETE - 200 OK)",
       "event": [
         {
           "listen": "test",
@@ -153,6 +242,32 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+        },
+        "method": "DELETE",
+        "url": "{{base_url}}/productos/{{producto_id}}"
+      }
+    },
+    {
+      "name": "10. Verificar Producto Eliminado - QA-07 (DELETE - 404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP es 404 Not Found', () => pm.response.to.have.status(404));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+        },
         "method": "DELETE",
         "url": "{{base_url}}/productos/{{producto_id}}"
       }
