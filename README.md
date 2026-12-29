@@ -56,20 +56,39 @@
 
 ## 🏗️ Arquitectura del Sistema
 
-```mermaid
-flowchart TB
-    Client["🖥️ Cliente Web (React + Vite SPA)<br/>Catalog • Cart • Checkout • Admin BI"]
-    API["🌐 Adaptadores de Entrada (Infraestructura)<br/>Rutas Express • Controladores • Middleware JWT"]
-    App["⚙️ Capa de Aplicación<br/>Casos de Uso • Puertos (Interfaces)"]
-    Domain["🧠 Capa de Dominio<br/>Entidades Puras (Product, Order, User)<br/>Reglas: Cupón NOVA10 • IVA 19%"]
-    Out["🔌 Adaptadores de Salida (Infraestructura)<br/>MySQLRepository (mysql2) • NovaPay Sandbox"]
-    DB[("🗄️ MySQL 8.0<br/>usuarios • productos<br/>pedidos • detalle_pedidos")]
-
-    Client -->|"HTTP / JSON (Bearer JWT)"| API
-    API --> App
-    App --> Domain
-    App --> Out
-    Out -->|"Consultas SQL (TCP/IP)"| DB
+```text
++---------------------------------------------------------------------------------+
+|                      CLIENTE WEB (React + Vite SPA)                             |
+|       CatalogoPage • CartContext • Checkout • Login • Admin BI (Recharts)       |
++---------------------------------------------------------------------------------+
+                                        │
+                          HTTP / JSON (Bearer JWT)
+                                        ▼
++---------------------------------------------------------------------------------+
+|              INFRAESTRUCTURA — ADAPTADORES DE ENTRADA (Backend)                 |
+|             Rutas Express • Controladores • Middleware JWT (Roles)              |
++---------------------------------------------------------------------------------+
+                                        │
+                                        ▼
++---------------------------------------------------------------------------------+
+|                     CAPA DE APLICACIÓN (Casos de Uso)                           |
+|       CreateOrder • ManageProducts • AuthUser • Repository Ports (Interfaces)   |
++---------------------------------------------------------------------------------+
+                         │                              │
+                         ▼                              ▼
++----------------------------------+   +------------------------------------------+
+|       CAPA DE DOMINIO (Pura)     |   |   INFRAESTRUCTURA — ADAPTADORES SALIDA   |
+|  • Entidades: Product, Order,    |   |  • MySQLRepository (mysql2 / Pool)       |
+|    User, DetallePedido           |   |  • NovaPay Sandbox Adapter               |
+|  • Reglas: NOVA10 (10%), IVA 19% |   +------------------------------------------+
++----------------------------------+                    │
+                                               Consultas SQL (TCP/IP)
+                                                        ▼
+                                       +------------------------------------------+
+                                       |         BASE DE DATOS (MySQL 8.0)        |
+                                       |  usuarios • productos • pedidos          |
+                                       |  detalle_pedidos                         |
+                                       +------------------------------------------+
 ```
 
 > [!NOTE]
