@@ -150,6 +150,8 @@ cd novastore-hexagonal
 
 ### 3. Instalación y Configuración de MySQL Local
 
+> 📄 **Script SQL del repositorio:** [`database/novastore.sql`](database/novastore.sql) — Contiene el esquema relacional completo (`usuarios`, `productos`, `pedidos`, `detalle_pedidos`), llaves foráneas, restricciones y **datos semilla (seed)** para probar de inmediato el catálogo, login, checkout y Dashboard BI.
+
 1. **Inicia el servicio MySQL:**
    - **XAMPP:** Abre el *XAMPP Control Panel* y pulsa **`Start`** en **`MySQL`** (puerto `3306`).
    - **MySQL Installer / Workbench:** Verifica que el servicio `MySQL80` esté en ejecución (*Running*).
@@ -191,12 +193,18 @@ mysql -u root -p novastore_db < database/novastore.sql
 
 </details>
 
-3. **Verifica la importación:**
+3. **Verifica la importación y datos semilla:**
    ```sql
    USE novastore_db;
    SHOW TABLES;
    ```
    Deberás ver las 4 tablas: `usuarios`, `productos`, `pedidos` y `detalle_pedidos`.
+
+   > [!TIP]
+   > El script `database/novastore.sql` incluye **6 productos de catálogo**, **3 pedidos de ejemplo** (para alimentar el Dashboard BI) y **usuarios de prueba** (`admin@novastore.com`, `antonella@novastore.com`, `carlos@novastore.com`). Si al iniciar sesión el hash de contraseña de prueba no coincide con tu entorno, registra un usuario desde `POST /api/auth/register` (o el formulario del frontend) y asígnale el rol `ADMIN` con:
+   > ```sql
+   > UPDATE usuarios SET rol = 'ADMIN' WHERE email = 'admin@novastore.com';
+   > ```
 
 ### 4. Instalación y Ejecución del Backend
 ```bash
