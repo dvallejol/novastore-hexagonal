@@ -15,7 +15,7 @@
   <strong>NovaStore Hexagonal</strong> es una plataforma de comercio electrónico Full-Stack desarrollada bajo el patrón de <strong>Arquitectura Hexagonal (Puertos y Adaptadores)</strong> y metodología ágil <strong>Scrum</strong>. Permite explorar un catálogo dinámico, gestionar carritos con cupón <code>NOVA10</code> e <strong>IVA (19 %)</strong>, simular pagos en <strong>NovaPay Sandbox</strong> con comprobante automático vía <strong>WhatsApp</strong> y administrar el negocio desde un <strong>Dashboard BI</strong>.
 </p>
 
-**[📋 Tablero Scrum](https://github.com/dvallejol)** · **[🎥 Demo en YouTube](http://www.youtube.com/watch?v=SjFLY0nlWN8)** · **[🚀 Instalación Local](#-instalación-completa-en-entorno-local)** · **[📡 API REST](#-endpoints-de-la-api-rest)**
+**[📋 Tablero Scrum](https://github.com/users/dvallejol/projects/3)** · **[🎥 Demo en YouTube](http://www.youtube.com/watch?v=SjFLY0nlWN8)** · **[🚀 Instalación Local](#-instalación-completa-en-entorno-local)** · **[📡 API REST](#-endpoints-de-la-api-rest)**
 
 </div>
 
