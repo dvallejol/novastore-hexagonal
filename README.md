@@ -56,39 +56,34 @@
 
 ## 🏗️ Arquitectura del Sistema
 
-```text
-+---------------------------------------------------------------------------------+
-|                      CLIENTE WEB (React + Vite SPA)                             |
-|       CatalogoPage • CartContext • Checkout • Login • Admin BI (Recharts)       |
-+---------------------------------------------------------------------------------+
-                                        │
-                          HTTP / JSON (Bearer JWT)
-                                        ▼
-+---------------------------------------------------------------------------------+
-|              INFRAESTRUCTURA — ADAPTADORES DE ENTRADA (Backend)                 |
-|             Rutas Express • Controladores • Middleware JWT (Roles)              |
-+---------------------------------------------------------------------------------+
-                                        │
-                                        ▼
-+---------------------------------------------------------------------------------+
-|                     CAPA DE APLICACIÓN (Casos de Uso)                           |
-|       CreateOrder • ManageProducts • AuthUser • Repository Ports (Interfaces)   |
-+---------------------------------------------------------------------------------+
-                         │                              │
-                         ▼                              ▼
-+----------------------------------+   +------------------------------------------+
-|       CAPA DE DOMINIO (Pura)     |   |   INFRAESTRUCTURA — ADAPTADORES SALIDA   |
-|  • Entidades: Product, Order,    |   |  • MySQLRepository (mysql2 / Pool)       |
-|    User, DetallePedido           |   |  • NovaPay Sandbox Adapter               |
-|  • Reglas: NOVA10 (10%), IVA 19% |   +------------------------------------------+
-+----------------------------------+                    │
-                                               Consultas SQL (TCP/IP)
-                                                        ▼
-                                       +------------------------------------------+
-                                       |         BASE DE DATOS (MySQL 8.0)        |
-                                       |  usuarios • productos • pedidos          |
-                                       |  detalle_pedidos                         |
-                                       +------------------------------------------+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'fontSize': '14px', 'fontFamily': 'Segoe UI, Arial, sans-serif' }}}%%
+flowchart TB
+    Client["🖥️ <b>CLIENTE WEB</b><br/>React + Vite SPA<br/>Catalogo • Carrito • Checkout • Admin BI"]
+
+    subgraph BACKEND ["⚙️ Backend Hexagonal (Node.js + Express)"]
+        direction TB
+        In["🌐 <b>Adaptadores de Entrada</b><br/>Rutas Express • Controladores<br/>Middleware JWT (Roles)"]
+        App["🧩 <b>Capa de Aplicación</b><br/>Casos de Uso<br/>Puertos (Interfaces)"]
+        Domain["🧠 <b>Capa de Dominio (Pura)</b><br/>Entidades: Product, Order, User<br/>Reglas: NOVA10 (10%) • IVA (19%)"]
+        Out["🔌 <b>Adaptadores de Salida</b><br/>MySQLRepository (mysql2)<br/>NovaPay Sandbox"]
+    end
+
+    DB[("🗄️ <b>MySQL 8.0</b><br/>usuarios • productos<br/>pedidos • detalle_pedidos")]
+
+    Client -->|"HTTP / JSON (Bearer JWT)"| In
+    In --> App
+    App --> Domain
+    App --> Out
+    Out -->|"SQL (TCP/IP)"| DB
+
+    style Client fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1
+    style In fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px,color:#311B92
+    style App fill:#F3E5F5,stroke:#8E24AA,stroke-width:2px,color:#4A148C
+    style Domain fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    style Out fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px,color:#E65100
+    style DB fill:#ECEFF1,stroke:#455A64,stroke-width:2px,color:#263238
+    style BACKEND fill:#FAFAFA,stroke:#BDBDBD,stroke-width:1px,stroke-dasharray: 5 5
 ```
 
 > [!NOTE]
