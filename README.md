@@ -1,197 +1,281 @@
-# 🛒 NovaStore Hexagonal — Full-Stack E-Commerce Platform
+<div align="center">
 
-![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4.x-000000?style=flat&logo=express&logoColor=white)
-![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=flat&logo=vite&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat&logo=mysql&logoColor=white)
-![Architecture](https://img.shields.io/badge/Architecture-Hexagonal%20(Ports%20%26%20Adapters)-blueviolet)
-![Tests](https://img.shields.io/badge/Tests-Jest%20%2B%20Supertest%20(5%20Suites%20%7C%2014%20Tests)-success)
+# 🛒 NovaStore Hexagonal
+### Plataforma E-Commerce Full-Stack con Arquitectura Hexagonal (Puertos y Adaptadores)
 
-**NovaStore Hexagonal** is a modern Full-Stack e-commerce web application built with **React + Vite**, **Node.js + Express**, and **MySQL**. The backend strictly implements the **Hexagonal Architecture (Ports & Adapters)** pattern to decouple core business rules from external frameworks, database engines, and simulated payment gateways.
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4.x-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://es.react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Architecture](https://img.shields.io/badge/Arquitectura-Hexagonal-blueviolet?style=for-the-badge)](#-arquitectura-del-sistema)
+[![Jest](https://img.shields.io/badge/QA-Jest%20%2B%20Supertest%20(5%20Suites%20%7C%2014%20Tests)-2E7D32?style=for-the-badge&logo=jest&logoColor=white)](#-aseguramiento-de-calidad-qa--jest-supertest-y-postman)
 
-Developed as an academic engineering project for the **Web Development** course at **Corporación Unificada Nacional de Educación Superior (CUN)** — Group `54497`.
+<p>
+  <strong>NovaStore Hexagonal</strong> es una plataforma de comercio electrónico Full-Stack desarrollada bajo el patrón de <strong>Arquitectura Hexagonal (Puertos y Adaptadores)</strong> y metodología ágil <strong>Scrum</strong>. Permite explorar un catálogo dinámico, gestionar carritos con cupón <code>NOVA10</code> e <strong>IVA (19 %)</strong>, simular pagos en <strong>NovaPay Sandbox</strong> con comprobante automático vía <strong>WhatsApp</strong> y administrar el negocio desde un <strong>Dashboard BI</strong>.
+</p>
 
-* **Scrum Kanban Board:** `NovaStore Hexagonal — Tablero Scrum` (GitHub Projects)
-* **Technical Demo Video:** [Watch on YouTube](http://www.youtube.com/watch?v=SjFLY0nlWN8)
+**[📋 Tablero Scrum](https://github.com/dvallejol)** · **[🎥 Demo en YouTube](http://www.youtube.com/watch?v=SjFLY0nlWN8)** · **[🚀 Instalación Local](#-instalación-completa-en-entorno-local)** · **[📡 API REST](#-endpoints-de-la-api-rest)**
 
----
+</div>
 
-## 📋 Table of Contents
-
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [Project Structure](#-project-structure)
-- [Tech Stack](#-tech-stack)
-- [Getting Started & Installation](#-getting-started--installation)
-- [Environment Variables](#-environment-variables)
-- [API REST Endpoints](#-api-rest-endpoints)
-- [Quality Assurance (QA) — Jest, Supertest & Postman](#-quality-assurance-qa--jest-supertest--postman)
-- [Deployment](#-deployment)
-- [Authors & Roles](#-authors--roles)
+> **Proyecto académico:** Corporación Unificada Nacional de Educación Superior (**CUN**) — Ingeniería de Sistemas (*Desarrollo Web*, Grupo `54497` / Ficha `56606`).
 
 ---
 
-## ✨ Key Features
+## 📋 Tabla de Contenidos
 
-- **Hexagonal Backend Architecture:** Strict separation between `domain`, `application` (use cases & ports), and `infrastructure` (Express controllers & MySQL repositories).
-- **JWT Authentication & Role-Based Access Control:** Stateless session management with password hashing (`bcryptjs`) and role differentiation (`ADMIN` vs. `CLIENTE`).
-- **Interactive Storefront & Dynamic Cart:** Real-time product search, category filtering, automatic promotional coupon validation (`NOVA10` for 10% off), and dynamic VAT (`IVA 19%`) calculation.
-- **NovaPay Gateway Sandbox:** Simulated payment checkout supporting **Nequi**, **PSE**, and **Credit/Debit Card** flows.
-- **Automated WhatsApp Receipt:** Generates a pre-formatted `wa.me` link containing the order summary, payment method, and itemized breakdown upon successful checkout.
-- **Admin Business Intelligence (BI) Dashboard:** Protected administrative view powered by `recharts` displaying KPIs and monthly sales evolution charts (February – December 2026), alongside full product CRUD management.
+- [✨ Características Principales](#-características-principales)
+- [🏗️ Arquitectura del Sistema](#-arquitectura-del-sistema)
+- [📁 Estructura del Proyecto](#-estructura-del-proyecto)
+- [🛠️ Stack Tecnológico](#-stack-tecnológico)
+- [🚀 Instalación Completa en Entorno Local](#-instalación-completa-en-entorno-local)
+  - [1. Prerrequisitos](#1-prerrequisitos)
+  - [2. Clonar el Repositorio](#2-clonar-el-repositorio)
+  - [3. Instalación y Configuración de MySQL Local](#3-instalación-y-configuración-de-mysql-local)
+  - [4. Instalación y Ejecución del Backend](#4-instalación-y-ejecución-del-backend)
+  - [5. Instalación y Ejecución del Frontend](#5-instalación-y-ejecución-del-frontend)
+- [🔐 Variables de Entorno](#-variables-de-entorno)
+- [📡 Endpoints de la API REST](#-endpoints-de-la-api-rest)
+- [🧪 Aseguramiento de Calidad (QA) — Jest, Supertest y Postman](#-aseguramiento-de-calidad-qa--jest-supertest-y-postman)
+- [🚢 Despliegue en Producción](#-despliegue-en-producción)
+- [👥 Autores y Roles](#-autores-y-roles)
 
 ---
 
-## 🏗️ System Architecture
+## ✨ Características Principales
+
+- [x] **Arquitectura Hexagonal en el Backend:** Separación estricta entre `domain` (entidades y reglas puras), `application` (casos de uso y puertos) e `infrastructure` (controladores Express, middlewares y adaptadores MySQL).
+- [x] **Autenticación JWT y Control de Roles:** Gestión de sesiones *stateless* con contraseñas cifradas (`bcryptjs`) y permisos diferenciados entre **`ADMIN`** y **`CLIENTE`**.
+- [x] **Tienda Interactiva y Carrito Dinámico:** Búsqueda en tiempo real, filtros por categoría, validación del cupón promocional **`NOVA10`** (10 % de descuento) y cálculo automático de **IVA (19 %)**.
+- [x] **Pasarela de Pagos NovaPay Sandbox:** Simulación de checkout con soporte para **Nequi**, **PSE** y **Tarjeta de Crédito/Débito**.
+- [x] **Comprobante Automático por WhatsApp:** Generación de enlace `wa.me` pre-formateado con el resumen de la orden, método de pago y desglose de valores.
+- [x] **Dashboard BI y CRUD de Inventario:** Panel administrativo protegido con gráficas interactivas (`recharts`) que muestran KPIs y evolución de ventas mensuales (febrero – diciembre 2026).
+
+---
+
+## 🏗️ Arquitectura del Sistema
+
+```mermaid
+flowchart TB
+    Client["🖥️ Cliente Web (React + Vite SPA)<br/>Catalog • Cart • Checkout • Admin BI"]
+    API["🌐 Adaptadores de Entrada (Infraestructura)<br/>Rutas Express • Controladores • Middleware JWT"]
+    App["⚙️ Capa de Aplicación<br/>Casos de Uso • Puertos (Interfaces)"]
+    Domain["🧠 Capa de Dominio<br/>Entidades Puras (Product, Order, User)<br/>Reglas: Cupón NOVA10 • IVA 19%"]
+    Out["🔌 Adaptadores de Salida (Infraestructura)<br/>MySQLRepository (mysql2) • NovaPay Sandbox"]
+    DB[("🗄️ MySQL 8.0<br/>usuarios • productos<br/>pedidos • detalle_pedidos")]
+
+    Client -->|"HTTP / JSON (Bearer JWT)"| API
+    API --> App
+    App --> Domain
+    App --> Out
+    Out -->|"Consultas SQL (TCP/IP)"| DB
+```
+
+> [!NOTE]
+> **Regla de Dependencia:** Las capas externas (`infrastructure`) dependen de las internas (`application` y `domain`), pero el **Dominio** no depende de Express, React ni MySQL. Esto facilita las pruebas automatizadas con Jest y el intercambio de tecnologías.
+
+---
+
+## 📁 Estructura del Proyecto
 
 ```text
-+-----------------------------------------------------------------------------------+
-|                        CLIENT LAYER - FRONTEND SPA (React + Vite)                 |
-|  [Pages: Catalog, Cart, ProductDetail, Login, AdminBI]  --> [Auth & Cart Context] |
-|                        |                                                          |
-|              [Centralized HTTP Client: src/services/api.js]                       |
-+------------------------|----------------------------------------------------------+
-                         |  HTTP / JSON (REST API + Bearer JWT)
-                         v
-+-----------------------------------------------------------------------------------+
-|                    SERVER LAYER - HEXAGONAL BACKEND (Node + Express)              |
-|                                                                                   |
-|  [Infrastructure - Driving Adapters]: Express Routes, Controllers & Auth Middleware |
-|                                         |                                         |
-|                                         v                                         |
-|  [Application Layer]: Use Cases (CreateOrder, ManageProducts, AuthUser) & Ports   |
-|                                         |                                         |
-|                                         v                                         |
-|  [Domain Layer]: Pure Business Entities (Product, Order, User) & Tax/Coupon Rules |
-|                                         |                                         |
-|                                         v                                         |
-|  [Infrastructure - Driven Adapters]: MySQL Repositories (mysql2) & NovaPay Adapter|
-+-----------------------------------------|-----------------------------------------+
-                                          | SQL Queries (TCP/IP)
-                                          v
-                        +-----------------------------------+
-                        |     PERSISTENCE LAYER (MySQL)     |
-                        |  usuarios | productos | pedidos   |
-                        |         | detalle_pedidos         |
-                        +-----------------------------------+
-📁 Project Structure
-Plaintext
 novastore-hexagonal/
-├── backend/                          # Node.js + Express REST API
+├── backend/                          # API REST en Node.js + Express (Arquitectura Hexagonal)
 │   ├── src/
-│   │   ├── domain/                   # Core business entities & domain rules
-│   │   ├── application/              # Use cases & repository port interfaces
-│   │   └── infrastructure/           # HTTP controllers, middlewares & MySQL adapters
-│   ├── tests/                        # Automated test suites (Jest + Supertest)
-│   ├── .env.example                  # Backend environment template
+│   │   ├── domain/                   # Entidades puras y reglas de negocio
+│   │   ├── application/              # Casos de uso y puertos (interfaces)
+│   │   └── infrastructure/           # Controladores HTTP, middlewares y adaptadores MySQL
+│   ├── tests/                        # Suites de pruebas automatizadas (Jest + Supertest)
+│   ├── .env.example                  # Plantilla de variables de entorno del backend
 │   ├── package.json
-│   └── server.js                     # Application entry point (Port 8080)
+│   └── server.js                     # Punto de entrada del servidor (Puerto 8080)
 │
-├── database/                         # Relational database scripts
-│   └── novastore.sql                 # DDL schema (tables, PK/FK) & initial seed data
+├── database/                         # Scripts de base de datos relacional
+│   └── novastore.sql                 # Esquema DDL (tablas, PK/FK) y datos iniciales (seed)
 │
-└── frontend/                         # React + Vite Single Page Application
+└── frontend/                         # Single Page Application en React + Vite
     ├── src/
-    │   ├── assets/                   # Static assets & images
-    │   ├── components/               # Reusable UI components & NovaPay Sandbox modal
-    │   ├── context/                  # Global state (AuthContext.jsx, CartContext.jsx)
-    │   ├── pages/                    # Application views (Admin, Cart, Catalog, Login)
-    │   ├── services/                 # Centralized fetch wrapper (api.js)
+    │   ├── assets/                   # Recursos estáticos e imágenes
+    │   ├── components/               # Componentes reutilizables y modal NovaPay Sandbox
+    │   ├── context/                  # Estado global (AuthContext.jsx, CartContext.jsx)
+    │   ├── pages/                    # Vistas (Admin, Cart, Catalog, Login, MisPedidos)
+    │   ├── services/                 # Cliente centralizado para consumir la API (api.js)
     │   ├── App.css
     │   └── App.jsx
-    ├── .env.example                  # Frontend environment template
+    ├── .env.example                  # Plantilla de variables de entorno del frontend
     └── package.json
-🛠️ Tech Stack
-Layer	Technologies & Libraries
-Frontend	React 18, Vite, React Router DOM, React Context API, recharts (BI Charts), CSS3
-Backend	Node.js, Express, jsonwebtoken (JWT), bcryptjs, cors, dotenv
-Database	MySQL 8.0, mysql2 (Promise pool & prepared statements)
-QA & Testing	Jest, Supertest (5 suites / 14 automated tests), Postman (10 functional scenarios)
-DevOps & Deployment	Git, GitHub (main, feature/frontend-ui, feature/backend-hexagonal), GitHub Projects, Hostinger
-🚀 Getting Started & Installation
-Prerequisites
-Node.js (v18.x or higher) & npm
+```
 
-MySQL Server (v8.0 or XAMPP/MySQL Workbench)
+---
 
-Git
+## 🛠️ Stack Tecnológico
 
-1. Clone the Repository
-Bash
+| Capa | Tecnologías y Librerías |
+| :--- | :--- |
+| **Frontend** | React 18, Vite, React Router DOM, React Context API, `recharts` (Gráficas BI), CSS3 |
+| **Backend** | Node.js, Express, `jsonwebtoken` (JWT), `bcryptjs`, `cors`, `dotenv` |
+| **Base de Datos** | MySQL 8.0, `mysql2` (Pool de promesas y consultas preparadas) |
+| **QA y Pruebas** | **Jest**, **Supertest** (5 suites / 14 pruebas automatizadas), **Postman** (10 escenarios funcionales) |
+| **DevOps y Despliegue** | Git, GitHub (`main`, `feature/frontend-ui`, `feature/backend-hexagonal`), GitHub Projects, Hostinger |
+
+---
+
+## 🚀 Instalación Completa en Entorno Local
+
+### 1. Prerrequisitos
+- **Node.js** (`v18.x` o superior) y **npm**
+- **MySQL Server** (`v8.0`) — mediante **MySQL Workbench** o **XAMPP** (incluye MySQL y phpMyAdmin)
+- **Git**
+
+### 2. Clonar el Repositorio
+```bash
 git clone [https://github.com/dvallejol/novastore-hexagonal.git](https://github.com/dvallejol/novastore-hexagonal.git)
 cd novastore-hexagonal
-2. Database Setup (MySQL)
-Open MySQL Workbench or phpMyAdmin.
+```
 
-Create a new database named novastore_db (or the name defined in your .env).
+### 3. Instalación y Configuración de MySQL Local
 
-Import and execute the SQL script located at database/novastore.sql to generate the usuarios, productos, pedidos, and detalle_pedidos tables along with initial seed records.
+1. **Inicia el servicio MySQL:**
+   - **XAMPP:** Abre el *XAMPP Control Panel* y pulsa **`Start`** en **`MySQL`** (puerto `3306`).
+   - **MySQL Installer / Workbench:** Verifica que el servicio `MySQL80` esté en ejecución (*Running*).
 
-3. Backend Setup
-Bash
+2. **Crea la base de datos e importa `database/novastore.sql`:**
+
+<details>
+<summary><b>Opción 1: MySQL Workbench (Recomendado)</b></summary>
+
+1. Conéctate a tu instancia local (`localhost:3306`, usuario `root`).
+2. Ejecuta en una pestaña SQL:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS novastore_db
+   CHARACTER SET utf8mb4
+   COLLATE utf8mb4_unicode_ci;
+   USE novastore_db;
+   ```
+3. Ve a **`File` → `Open SQL Script...`**, selecciona **`database/novastore.sql`** y haz clic en el rayo (**Execute**).
+
+</details>
+
+<details>
+<summary><b>Opción 2: phpMyAdmin (XAMPP)</b></summary>
+
+1. Con MySQL y Apache iniciados en XAMPP, abre `http://localhost/phpmyadmin`.
+2. Haz clic en **`Nueva`**, escribe **`novastore_db`**, elige cotejamiento `utf8mb4_unicode_ci` y pulsa **`Crear`**.
+3. Selecciona `novastore_db`, ve a la pestaña **`Importar`**, carga **`database/novastore.sql`** y pulsa **`Importar`**.
+
+</details>
+
+<details>
+<summary><b>Opción 3: Terminal (CLI)</b></summary>
+
+```bash
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS novastore_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p novastore_db < database/novastore.sql
+```
+*(Si usas XAMPP sin contraseña en `root`, omite `-p`).*
+
+</details>
+
+3. **Verifica la importación:**
+   ```sql
+   USE novastore_db;
+   SHOW TABLES;
+   ```
+   Deberás ver las 4 tablas: `usuarios`, `productos`, `pedidos` y `detalle_pedidos`.
+
+### 4. Instalación y Ejecución del Backend
+```bash
 cd backend
 npm install
-# Create a .env file based on the configuration below
 npm run dev
-The API server will start at http://localhost:8080.
+```
+> El servidor API REST quedará corriendo en **`http://localhost:8080`**.
 
-4. Frontend Setup
-Bash
-cd ../frontend
+### 5. Instalación y Ejecución del Frontend
+En una **nueva terminal** desde la raíz del proyecto:
+```bash
+cd frontend
 npm install
-# Create a .env file with VITE_API_URL=http://localhost:8080/api
 npm run dev
-The client application will be available at http://localhost:5173.
+```
+> La aplicación web estará disponible en **`http://localhost:5173`**.
 
-🔐 Environment Variables
-Backend (backend/.env)
-Fragmento de código
-PORT=8080
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=novastore_db
-DB_PORT=3306
-JWT_SECRET=your_super_secret_jwt_key
-Frontend (frontend/.env)
-Fragmento de código
-VITE_API_URL=http://localhost:8080/api
-📡 API REST Endpoints
-Method	Endpoint	Access	Description
-POST	/api/auth/register	Public	Register a new customer account
-POST	/api/auth/login	Public	Authenticate user and return signed JWT
-GET	/api/products	Public	Retrieve all active catalog products
-GET	/api/products/:id	Public	Get detailed information for a single product
-POST	/api/products	ADMIN	Create a new product in MySQL
-PUT	/api/products/:id	ADMIN	Update product price, details, or stock
-DELETE	/api/products/:id	ADMIN	Remove a product from the catalog
-POST	/api/orders	Authenticated	Process checkout, apply NOVA10 + 19% VAT, and deduct stock
-GET	/api/orders	ADMIN	Retrieve order history and line items for BI analytics
-🧪 Quality Assurance (QA) — Jest, Supertest & Postman
-1. Automated Testing Environment (Jest + Supertest)
-The backend includes 5 automated test suites with 14 passing tests covering domain rules, authentication, product CRUD, and order processing against the Express application.
+---
 
-Run the full automated suite from the backend/ directory:
+## 🔐 Variables de Entorno
 
-Bash
+| Archivo | Variable | Ejemplo / Descripción |
+| :--- | :--- | :--- |
+| **`backend/.env`** | `PORT` | `8080` |
+| **`backend/.env`** | `DB_HOST` | `localhost` |
+| **`backend/.env`** | `DB_USER` | `root` |
+| **`backend/.env`** | `DB_PASSWORD` | `tu_password_mysql` *(vacío en XAMPP por defecto)* |
+| **`backend/.env`** | `DB_NAME` | `novastore_db` |
+| **`backend/.env`** | `DB_PORT` | `3306` |
+| **`backend/.env`** | `JWT_SECRET` | `tu_clave_secreta_jwt` |
+| **`frontend/.env`** | `VITE_API_URL` | `http://localhost:8080/api` |
+
+> [!WARNING]
+> Nunca subas archivos `.env` con credenciales reales al repositorio. Asegúrate de que `.env` esté listado en `.gitignore`.
+
+---
+
+## 📡 Endpoints de la API REST
+
+| Método | Endpoint | Acceso | Descripción |
+| :---: | :--- | :---: | :--- |
+| `POST` | `/api/auth/register` | Público | Registra una nueva cuenta de cliente |
+| `POST` | `/api/auth/login` | Público | Autentica al usuario y retorna un token JWT firmado |
+| `GET` | `/api/products` | Público | Obtiene todos los productos activos del catálogo |
+| `GET` | `/api/products/:id` | Público | Obtiene el detalle de un producto específico |
+| `POST` | `/api/products` | `ADMIN` | Crea un nuevo producto en MySQL |
+| `PUT` | `/api/products/:id` | `ADMIN` | Actualiza precio, detalles o stock de un producto |
+| `DELETE` | `/api/products/:id` | `ADMIN` | Elimina un producto del catálogo |
+| `POST` | `/api/orders` | Autenticado | Procesa el checkout, aplica `NOVA10` + IVA 19 % y descuenta stock |
+| `GET` | `/api/orders` | `ADMIN` | Obtiene el historial de órdenes y detalles para analítica BI |
+
+---
+
+## 🧪 Aseguramiento de Calidad (QA) — Jest, Supertest y Postman
+
+### Pruebas Automatizadas (Jest + Supertest)
+El backend cuenta con **5 suites de pruebas automatizadas y 14 tests aprobados** que validan reglas de dominio, autenticación JWT, CRUD de productos y procesamiento de órdenes.
+
+```bash
 cd backend
 npm test -- --runInBand --testTimeout=15000
-2. Functional API Testing (Postman)
-The project includes a collection of 10 end-to-end functional scenarios in Postman validating status codes (200, 201, 400, 401, 403, 404), JSON response contracts, SQL transaction rollbacks on insufficient stock, and dynamic JWT token chaining:
+```
 
-JavaScript
-// Post-response script used in POST /api/auth/login
+### Pruebas Funcionales (Postman)
+Colección con **10 escenarios funcionales end-to-end** que validan códigos de estado (`200`, `201`, `400`, `401`, `403`, `404`), contratos JSON, *rollbacks* ante stock insuficiente y encadenamiento dinámico del token JWT:
+
+```javascript
+// Script post-respuesta utilizado en POST /api/auth/login
 const jsonData = pm.response.json();
 if (jsonData.token) {
     pm.environment.set("jwt_token", jsonData.token);
 }
-🚢 Deployment
-Version Control & Branching: Managed on GitHub with main for stable releases, feature/frontend-ui (Johanna Camacho), and feature/backend-hexagonal (Diego Vallejo).
+```
 
-Production Hosting: Application deployed on Hostinger with environment variables (PORT, DB_*, JWT_SECRET) configured securely outside version control.
+---
 
-👥 Authors & Roles
-Diego Vallejo Llano (@dvallejol) — Backend Architecture (Hexagonal), MySQL Database Modeling, JWT Security, Automated Testing (Jest/Supertest) & DevOps
+## 🚢 Despliegue en Producción
 
-Johanna Andrea Camacho Téllez (@j6566910-tech) — Frontend SPA Development (React/Vite), State Management (AuthContext/CartContext), BI Dashboard (recharts) & QA Testing (Postman)
+- **Control de versiones y ramas:** GitHub con `main` (versiones estables), `feature/frontend-ui` (Johanna Camacho) y `feature/backend-hexagonal` (Diego Vallejo).
+- **Hosting en producción:** Aplicación desplegada en **Hostinger** con variables de entorno configuradas de forma segura fuera del repositorio.
+
+---
+
+## 👥 Autores y Roles
+
+| Integrante | GitHub | Rol y Responsabilidades |
+| :--- | :---: | :--- |
+| **Diego Vallejo Llano** | [@dvallejol](https://github.com/dvallejol) | Arquitectura Backend (Hexagonal), Modelado MySQL, Seguridad JWT, Pruebas Automatizadas (Jest/Supertest) y DevOps. |
+| **Johanna Andrea Camacho Téllez** | [@j6566910-tech](https://github.com/j6566910-tech) | Desarrollo Frontend SPA (React/Vite), Gestión de Estado (`AuthContext`/`CartContext`), Dashboard BI (`recharts`) y QA (Postman). |
+
+---
+
+<div align="center">
+  <sub>Desarrollado con dedicación por <strong>Diego Vallejo Llano</strong> y <strong>Johanna Andrea Camacho Téllez</strong> — CUN, 2026.</sub>
+</div>
